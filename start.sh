@@ -20,7 +20,7 @@ mkdir -p "$HAVEN_DATA"
 
 echo ""
 echo -e "${GREEN}${BOLD}  ========================================${NC}"
-echo -e "${GREEN}${BOLD}       HAVEN — Private Chat Server${NC}"
+echo -e "${GREEN}${BOLD}       O COVIL — Private Chat Server${NC}"
 echo -e "${GREEN}${BOLD}  ========================================${NC}"
 echo ""
 
@@ -43,7 +43,7 @@ if [ "$NODE_VER" -lt 18 ]; then
 fi
 
 if [ "$NODE_VER" -ge 27 ]; then
-    echo -e "${YELLOW}  [!] Node.js v${NODE_VER} detected. Haven is tested on Node 18-26.${NC}"
+    echo -e "${YELLOW}  [!] Node.js v${NODE_VER} detected. O Covil is tested on Node 18-26.${NC}"
     echo "  Continuing — native modules are verified functionally below."
 elif [ "$NODE_VER" -ge 24 ]; then
     echo "  [*] Node.js v${NODE_VER} — verifying native modules load (below)."
@@ -104,14 +104,14 @@ elif [ ! -f "$HAVEN_DATA/certs/cert.pem" ]; then
 
     openssl req -x509 -newkey rsa:2048 \
         -keyout "$HAVEN_DATA/certs/key.pem" -out "$HAVEN_DATA/certs/cert.pem" \
-        -days 3650 -nodes -subj "/CN=Haven" \
+        -days 3650 -nodes -subj "/CN=O Covil" \
         -addext "subjectAltName=IP:127.0.0.1,IP:${LOCAL_IP},DNS:localhost"
 
     if [ -f "$HAVEN_DATA/certs/cert.pem" ]; then
         echo "  [✓] SSL cert generated (covers ${LOCAL_IP})"
     else
         echo -e "${RED}  [!] SSL certificate generation failed. Check OpenSSL output above.${NC}"
-        echo "      Haven will run in HTTP mode."
+        echo "      O Covil will run in HTTP mode."
     fi
     echo ""
 fi
@@ -126,7 +126,7 @@ if [ -f "$HAVEN_DATA/.env" ]; then
 fi
 
 echo "  [*] Data directory: $HAVEN_DATA"
-echo "  [*] Starting Haven server..."
+echo "  [*] Starting O Covil server..."
 echo ""
 
 # ── Start server ───────────────────────────────────────────
@@ -156,7 +156,7 @@ for i in $(seq 1 30); do
         echo ""
         echo -e "${RED}  [ERROR] The server process exited during startup.${NC}"
         echo "  The real reason is printed above, or in: $HAVEN_DATA/crash.log"
-        echo "  Common causes: port ${HAVEN_PORT} already in use (another Haven still"
+        echo "  Common causes: port ${HAVEN_PORT} already in use (another O Covil still"
         echo "  running?), a broken install, or a bad .env value."
         exit 1
     fi
@@ -177,7 +177,7 @@ fi
 PORT=${HAVEN_PORT}
 
 echo -e "${GREEN}${BOLD}  ========================================${NC}"
-echo -e "${GREEN}${BOLD}    Haven is LIVE on port ${PORT}${NC}"
+echo -e "${GREEN}${BOLD}    O Covil is LIVE on port ${PORT}${NC}"
 echo -e "${GREEN}${BOLD}  ========================================${NC}"
 echo ""
 echo "  Local:   https://localhost:${PORT}"
@@ -199,5 +199,5 @@ echo "  Press Ctrl+C to stop the server."
 echo ""
 
 # Keep alive — clean shutdown on Ctrl+C
-trap "echo ''; echo '  Shutting down Haven...'; kill $SERVER_PID 2>/dev/null; exit 0" INT TERM
+trap "echo ''; echo '  Shutting down O Covil...'; kill $SERVER_PID 2>/dev/null; exit 0" INT TERM
 wait $SERVER_PID

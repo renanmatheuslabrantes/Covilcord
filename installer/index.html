@@ -359,8 +359,8 @@
 
     <div class="field-group">
       <label class="field-label" for="serverName">Server Name</label>
-      <input type="text" id="serverName" maxlength="40" value="Haven"
-             oninput="document.getElementById('previewName').textContent = this.value.trim() || 'Haven'">
+            <input type="text" id="serverName" maxlength="40" value="O Covil"
+              oninput="document.getElementById('previewName').textContent = this.value.trim() || 'O Covil'">
     </div>
 
     <div class="preview-card">
@@ -604,7 +604,7 @@
     calmIdx = 1;
 
     const config = {
-      serverName: document.getElementById('serverName').value.trim() || 'Haven',
+      serverName: document.getElementById('serverName').value.trim() || 'O Covil',
       adminUser: document.getElementById('adminUser').value.trim(),
       adminPass: document.getElementById('adminPass').value,
       tunnel: selectedTunnel
@@ -658,7 +658,7 @@
           'Something went wrong. Check the console window for details.';
       } else {
         // Build success message
-        const name = document.getElementById('serverName').value.trim() || 'Haven';
+        const name = document.getElementById('serverName').value.trim() || 'O Covil';
         document.getElementById('successMsg').textContent =
           'Your server "' + name + '" is ready to go.';
 

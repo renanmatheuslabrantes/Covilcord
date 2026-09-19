@@ -1,4 +1,4 @@
-# ⬡ HAVEN
+# ⬡ O COVIL
 
 **A private Discord alternative that runs on your own machine.** No cloud, no company
 account, no telemetry, no paid tier. Free forever.
@@ -11,7 +11,7 @@ account, no telemetry, no paid tier. Free forever.
 One person runs the server. Everyone else joins with a code. Messages, files and
 voice never touch anybody else's infrastructure.
 
-<img width="1917" height="948" alt="Haven chat interface" src="https://github.com/user-attachments/assets/0c85ca6c-f811-43db-a26b-9b66c418830e" />
+<img width="1917" height="948" alt="O Covil chat interface" src="https://github.com/user-attachments/assets/0c85ca6c-f811-43db-a26b-9b66c418830e" />
 
 ---
 
@@ -145,5 +145,5 @@ network service, you have to publish its source. See [LICENSE](LICENSE).
 ---
 
 <p align="center">
-  <b>⬡ Haven</b>. Because your conversations are yours.
+  <b>⬡ O Covil</b>. Because your conversations are yours.
 </p>

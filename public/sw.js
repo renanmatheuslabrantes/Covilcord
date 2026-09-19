@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
     payload = { title: 'Haven', body: event.data.text() };
   }
 
-  const title = payload.title || 'Haven';
+  const title = payload.title || 'O Covil';
   const options = {
     body: payload.body || '',
     icon: payload.icon || '/icon-192.svg',

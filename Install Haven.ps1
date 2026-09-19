@@ -411,7 +411,7 @@ function Set-Progress([int]$val) {
 # ── Install button ─────────────────────────────────────────
 $ui['btnNext3'].Add_Click({
     $serverName = $ui['txtServerName'].Text.Trim()
-    if ([string]::IsNullOrWhiteSpace($serverName)) { $serverName = 'Haven' }
+    if ([string]::IsNullOrWhiteSpace($serverName)) { $serverName = 'O Covil' }
     $adminUser = $ui['txtUser'].Text.Trim()
     $adminPass = $ui['txtPass'].Password
 

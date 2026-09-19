@@ -201,7 +201,7 @@ _wizardNext() {
     // Save server name if changed
     const nameInput = document.getElementById('wizard-server-name');
     const name = nameInput?.value?.trim();
-    if (name && name !== (this.serverSettings?.server_name || 'Haven')) {
+    if (name && name !== (this.serverSettings?.server_name || 'O Covil')) {
       this.socket.emit('update-server-setting', { key: 'server_name', value: name });
     }
     this._wizardStep = 2;

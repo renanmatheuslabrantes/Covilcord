@@ -1,7 +1,7 @@
 apiVersion: zeabur.com/v1
 kind: Template
 metadata:
-  name: Haven
+  name: O Covil
 spec:
   description: "Self-hosted private chat — your server, your rules. No cloud. No tracking. Free forever."
   icon: https://raw.githubusercontent.com/ancsemi/Haven/main/Haven-Desktop/assets/icon.png
@@ -15,14 +15,14 @@ spec:
       name: Domain
       description: What domain do you want for your Haven server?
   readme: |-
-    # Haven — Private Chat
+    # O Covil — Private Chat
 
     Self-hosted Discord alternative. Run it on your own infrastructure.
     Register with username `admin` to become the server owner.
 
     **Data persists** in the `/data` volume (database, uploads, certs, config).
   services:
-    - name: Haven
+    - name: O Covil
       template: PREBUILT
       domainKey: HAVEN_DOMAIN
       spec:

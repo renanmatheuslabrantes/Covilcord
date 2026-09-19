@@ -1650,7 +1650,7 @@ app.get('/api/health', (req, res) => {
   res.set('Access-Control-Allow-Origin', '*');
   res.set('Cross-Origin-Resource-Policy', 'cross-origin');
   res.set('Vary', 'Origin');
-  let name = process.env.SERVER_NAME || 'Haven';
+  let name = process.env.SERVER_NAME || 'O Covil';
   let icon = null;
   let fingerprint = null;
   try {
@@ -2673,7 +2673,7 @@ function pipeBackupArchive(plan, destStream) {
         exportedAt: new Date().toISOString(),
         mode,
         include,
-        serverName: process.env.SERVER_NAME || 'Haven',
+        serverName: process.env.SERVER_NAME || 'O Covil',
       };
       archive.append(Buffer.from(JSON.stringify(manifest, null, 2)), { name: 'manifest.json' });
 
