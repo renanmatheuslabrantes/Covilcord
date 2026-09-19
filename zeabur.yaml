@@ -3,7 +3,7 @@ kind: Template
 metadata:
   name: O Covil
 spec:
-  description: "Self-hosted private chat — your server, your rules. No cloud. No tracking. Free forever."
+  description: "Chat privado auto-hospedado — seu servidor, suas regras. Sem nuvem. Sem rastreamento. Gratuito para sempre."
   icon: https://raw.githubusercontent.com/ancsemi/Haven/main/Haven-Desktop/assets/icon.png
   tags:
     - Chat
@@ -12,15 +12,15 @@ spec:
   variables:
     - key: HAVEN_DOMAIN
       type: DOMAIN
-      name: Domain
-      description: What domain do you want for your Haven server?
+      name: Domínio
+      description: Qual domínio você quer usar para o seu servidor O Covil?
   readme: |-
-    # O Covil — Private Chat
+    # O Covil — Chat privado
 
-    Self-hosted Discord alternative. Run it on your own infrastructure.
-    Register with username `admin` to become the server owner.
+    Alternativa auto-hospedada ao Discord. Rode-a na sua própria infraestrutura.
+    Cadastre-se com o usuário `admin` para se tornar o proprietário do servidor.
 
-    **Data persists** in the `/data` volume (database, uploads, certs, config).
+    **Os dados persistem** no volume `/data` (banco de dados, uploads, certificados e configuração).
   services:
     - name: O Covil
       template: PREBUILT

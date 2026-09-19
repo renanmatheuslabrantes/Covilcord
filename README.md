@@ -1,21 +1,21 @@
 # ⬡ O COVIL
 
-**A private Discord alternative that runs on your own machine.** No cloud, no company
-account, no telemetry, no paid tier. Free forever.
+**Uma alternativa privada ao Discord que roda na sua própria máquina.** Sem nuvem,
+sem conta de empresa, sem telemetria e sem plano pago. Gratuito para sempre.
 
 ![Version](https://img.shields.io/github/v/release/ancsemi/Haven?label=version&color=blue)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-green)
 ![Node](https://img.shields.io/badge/node-18%20to%2026-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
-One person runs the server. Everyone else joins with a code. Messages, files and
-voice never touch anybody else's infrastructure.
+Uma pessoa roda o servidor. Todos os outros entram com um código. Mensagens, arquivos
+e voz nunca passam pela infraestrutura de terceiros.
 
-<img width="1917" height="948" alt="O Covil chat interface" src="https://github.com/user-attachments/assets/0c85ca6c-f811-43db-a26b-9b66c418830e" />
+<img width="1917" height="948" alt="Interface de chat do O Covil" src="https://github.com/user-attachments/assets/0c85ca6c-f811-43db-a26b-9b66c418830e" />
 
 ---
 
-## Get started in about a minute
+## Comece em cerca de um minuto
 
 **Docker**
 
@@ -23,127 +23,129 @@ voice never touch anybody else's infrastructure.
 docker run -d -p 3000:3000 -v haven_data:/data ghcr.io/ancsemi/haven:latest
 ```
 
-**Windows**, no Docker: download the zip, unzip it, double-click **`Start Haven.bat`**.
-It installs Node.js for you if you do not have it.
+**Windows**, sem Docker: baixe o arquivo zip, extraia-o e clique duas vezes em
+**`Start Haven.bat`**. Ele instala o Node.js automaticamente se necessário.
 
 **Linux / macOS**, no Docker: `chmod +x start.sh && ./start.sh`
 
-Then open `https://localhost:3000`, register with the username `admin`, make a
-channel, share the code. The certificate warning on first load is expected, click
-**Advanced** then **Proceed**.
+Depois abra `https://localhost:3000`, cadastre-se com o usuário `admin`, crie um
+canal e compartilhe o código. O aviso de certificado na primeira abertura é esperado;
+clique em **Avançado** e depois em **Prosseguir**.
 
-[One-click cloud deploy on Zeabur](https://zeabur.com/templates?repoURL=https://github.com/ancsemi/Haven) · [on RepoCloud](https://repocloud.io/details/Haven/) · [Full setup guide](GUIDE.md)
+[Deploy em um clique na nuvem pelo Zeabur](https://zeabur.com/templates?repoURL=https://github.com/ancsemi/Haven) · [pelo RepoCloud](https://repocloud.io/details/Haven/) · [guia completo de instalação](GUIDE.md)
 
 ---
 
-## Three ways in
+## Três formas de entrar
 
 | | |
 |---|---|
-| 🖥️ **[Haven Desktop](https://github.com/ancsemi/Haven-Desktop/releases/latest)** | Windows and Linux. Per-app audio sharing (send one app’s sound, nothing else), device switching mid-call, native notifications, tray. It can also **run the server itself**. |
-| 📱 **[Haven for Android](https://play.google.com/store/apps/details?id=com.havenapp.mobile&gl=US)** | On Google Play. Native, not a web wrapper. Full chat, voice and push notifications. Built by [Amnibro](https://github.com/Amnibro). |
-| 🌐 **Any browser** | Nothing to install. Send a link, they are in. Works on phones. |
+| 🖥️ **[O Covil Desktop](https://github.com/ancsemi/Haven-Desktop/releases/latest)** | Windows e Linux. Compartilhamento de áudio por aplicativo, troca de dispositivo durante a chamada, notificações nativas e suporte à bandeja do sistema. Também pode **rodar o servidor**. |
+| 📱 **[O Covil para Android](https://play.google.com/store/apps/details?id=com.havenapp.mobile&gl=US)** | Disponível no Google Play. Aplicativo nativo, não um simples wrapper web. Chat completo, voz e notificações push. Desenvolvido por [Amnibro](https://github.com/Amnibro). |
+| 🌐 **Qualquer navegador** | Nada para instalar. Envie um link e a pessoa já pode entrar. Funciona em celulares. |
 
-Apps and browser talk to the same server and see the same thing, so nobody has to
-install anything to be included.
+Os aplicativos e o navegador conversam com o mesmo servidor e exibem o mesmo conteúdo,
+então ninguém precisa instalar nada para participar.
 
-**Want to look around first?** The [community server](https://haven.moviethingy.xyz/?invite=da0b9be7)
-is open, no code needed, just sign up. Volunteer-hosted, thanks MutantRabbit.
+**Quer conhecer antes?** O [servidor da comunidade](https://haven.moviethingy.xyz/?invite=da0b9be7)
+está aberto; não é necessário código, basta se cadastrar. Hospedado por voluntários,
+com agradecimentos a MutantRabbit.
 
 ---
 
-## Why bother
+## Por que usar
 
-| | Discord | Haven |
+| | Discord | O Covil |
 |---|---------|-------|
-| Hosting | Their cloud | Your machine |
-| Account | Email and phone | No email, no verification |
-| Your messages | Stored by Discord Inc. | Never leave your server |
-| Cost | Nitro, boosts | Free, no paid tier |
-| Telemetry | Analytics and tracking | None |
-| Source | Closed | Open, AGPL-3.0 |
+| Hospedagem | Nuvem deles | Sua máquina |
+| Conta | E-mail e telefone | Sem e-mail, sem verificação |
+| Suas mensagens | Armazenadas pela Discord Inc. | Nunca saem do seu servidor |
+| Custo | Nitro e impulsos | Gratuito, sem plano pago |
+| Telemetria | Análises e rastreamento | Nenhuma |
+| Código-fonte | Fechado | Aberto, AGPL-3.0 |
 
 ---
 
-## What you get
+## O que você recebe
 
-**Coming from Discord**
+**Vindo do Discord**
 
-- **Import your whole server history** from inside Haven. Every channel, thread,
-  forum post, reaction, pin and attachment. Paste a token, pick a server, go.
-- **Ferry, a two-way Discord bridge.** Messages pass both ways between a Haven
-  channel and a Discord channel, under each person's real name. Friends who are not
-  ready to leave Discord can still talk to the ones who did.
+- **Importe todo o histórico do seu servidor** de dentro do O Covil. Todos os canais,
+  tópicos, publicações de fórum, reações, mensagens fixadas e anexos. Cole um token,
+  escolha um servidor e pronto.
+- **Ferry, uma ponte bidirecional com o Discord.** As mensagens passam nos dois sentidos
+  entre um canal do O Covil e um canal do Discord, usando o nome real de cada pessoa.
+  Amigos que ainda não estão prontos para sair do Discord continuam conversando com quem saiu.
 
-**Talking**
+**Conversas**
 
-- Voice chat, peer to peer so audio never routes through the server. Per-user
-  volume, mute, deafen, noise suppression, talking indicators.
-- Screen sharing, several people at once in a tiled grid. Watch parties work.
-- Listen together with synced playback from Spotify, YouTube and SoundCloud, or a
-  music player right in the voice channel.
-- Threads, replies, reactions, pins, editing, mentions, polls, search, link
-  previews, code blocks, spoilers.
-- Direct messages, **end-to-end encrypted**. Private keys never leave the browser,
-  so not even the person hosting can read them.
-- Rich presence for what people are playing and listening to, via Steam, Last.fm or
-  Spotify. Off until you turn it on, never written to the database.
+- Chat de voz ponto a ponto, para que o áudio nunca passe pelo servidor. Volume por
+  usuário, silenciar, ensurdecer, supressão de ruído e indicadores de fala.
+- Compartilhamento de tela com várias pessoas ao mesmo tempo em uma grade. Festas para
+  assistir juntos também funcionam.
+- Ouça junto com reprodução sincronizada do Spotify, YouTube e SoundCloud, ou use um
+  reprodutor de música diretamente no canal de voz.
+- Tópicos, respostas, reações, mensagens fixadas, edição, menções, enquetes, busca,
+  prévias de links, blocos de código e spoilers.
+- Mensagens diretas com **criptografia de ponta a ponta**. As chaves privadas nunca saem
+  do navegador, então nem mesmo quem hospeda o servidor pode lê-las.
+- Presença detalhada para mostrar o que as pessoas estão jogando ou ouvindo, via Steam,
+  Last.fm ou Spotify. Desativada até ser ligada e nunca gravada no banco de dados.
 
-**Making it yours**
+**Do seu jeito**
 
-- 26 built-in themes, a colour picker, an RGB cycle, and stackable visual effects
-  like CRT, Matrix rain and snowfall.
-- A plugin and theme system, so you can drop in your own without forking anything.
-- Custom stickers, custom emoji, personas (send as an alternate character),
-  soundboard, avatar shapes and borders.
-- Server branding, sidebar layout options, font size and density controls.
-- 8 languages out of the box, community translated.
+- 26 temas integrados, seletor de cores, ciclo RGB e efeitos visuais combináveis,
+  como CRT, chuva da Matrix e neve.
+- Sistema de plugins e temas, para adicionar os seus sem precisar criar um fork.
+- Figurinhas e emojis personalizados, personas (envie mensagens como outro personagem),
+  soundboard e formatos e bordas de avatar.
+- Marca do servidor, opções de layout da barra lateral e controles de tamanho e densidade da fonte.
+- 8 idiomas incluídos, traduzidos pela comunidade.
 
-**Running it**
+**Administração**
 
-- **One-click updates from inside the app.** Haven takes a pre-update backup and
-  restarts itself.
-- **Built-in backups**, scheduled or on demand, with restore.
-- **Single sign-on** via OpenID Connect, so Authentik, Keycloak, Authelia and Auth0
-  all work as your login.
-- **Bots and webhooks** with a REST API. Send messages, play soundboard sounds,
-  register slash commands, join voice, receive signed callbacks.
-- Roles with per-channel permissions. Kick, timed mute, ban, IP bans, slow mode,
-  automod link filtering, an audit log, and a moderation API.
-- Guest accounts, invite links, per-channel join codes with automatic rotation.
-- Push notifications, including UnifiedPush if you would rather leave Google out.
-- Built-in Cloudflare and LocalTunnel support, so friends can reach you without
-  port forwarding.
-- Bcrypt passwords, JWT auth, HTTPS, MFA, rate-limited logins, and a disk reserve
-  so a full drive never wedges the server.
+- **Atualizações em um clique dentro do aplicativo.** O Covil faz um backup antes da
+  atualização e reinicia sozinho.
+- **Backups integrados**, agendados ou sob demanda, com restauração.
+- **Login único** via OpenID Connect, permitindo usar Authentik, Keycloak, Authelia e Auth0.
+- **Bots e webhooks** com uma API REST. Envie mensagens, reproduza sons, registre comandos
+  slash, entre em canais de voz e receba callbacks assinados.
+- Cargos com permissões por canal. Expulsão, silenciamento temporário, banimento, banimento
+  por IP, modo lento, filtro de links do automod, registro de auditoria e API de moderação.
+- Contas de convidado, links de convite e códigos de entrada por canal com rotação automática.
+- Notificações push, incluindo UnifiedPush para quem prefere não usar o Google.
+- Suporte integrado a Cloudflare e LocalTunnel, para que amigos possam acessar sem
+  redirecionamento de portas.
+- Senhas com Bcrypt, autenticação JWT, HTTPS, MFA, logins limitados por taxa e reserva de
+  espaço em disco para evitar que um disco cheio trave o servidor.
 
-<img width="1917" height="911" alt="Haven with themes applied" src="https://github.com/user-attachments/assets/79b62980-0822-4e9d-b346-c5a93de95862" />
-
----
-
-## Documentation
-
-Everything in detail lives in **[GUIDE.md](GUIDE.md)**: setup, Docker, remote access
-(port forwarding, Tailscale, Cloudflare Tunnel, reverse proxies), themes, voice and
-TURN, Discord import, Ferry, encryption, backups, configuration, translations, the
-bot API, and troubleshooting.
-
-Release notes are in [CHANGELOG.md](CHANGELOG.md).
+<img width="1917" height="911" alt="O Covil com temas aplicados" src="https://github.com/user-attachments/assets/79b62980-0822-4e9d-b346-c5a93de95862" />
 
 ---
 
-## Contributing
+## Documentação
 
-Issues and PRs are welcome, including translations and themes. If you are reporting
-a bug, the version number from `https://your-server:3000/api/version` helps.
+Tudo em detalhes está no **[GUIDE.md](GUIDE.md)**: instalação, Docker, acesso remoto
+(redirecionamento de portas, Tailscale, Cloudflare Tunnel e proxies reversos), temas,
+voz e TURN, importação do Discord, Ferry, criptografia, backups, configuração,
+traduções, API de bots e solução de problemas.
 
-## License
+As notas de versão estão em [CHANGELOG.md](CHANGELOG.md).
 
-AGPL-3.0. Free to use, modify and share. If you deploy a modified version as a
-network service, you have to publish its source. See [LICENSE](LICENSE).
+---
+
+## Contribuição
+
+Issues e pull requests são bem-vindos, incluindo traduções e temas. Ao relatar um
+bug, informe também a versão retornada por `https://seu-servidor:3000/api/version`.
+
+## Licença
+
+AGPL-3.0. Gratuito para usar, modificar e compartilhar. Se você publicar uma versão
+modificada como serviço de rede, deverá disponibilizar seu código-fonte. Consulte [LICENSE](LICENSE).
 
 ---
 
 <p align="center">
-  <b>⬡ O Covil</b>. Because your conversations are yours.
+  <b>⬡ O Covil</b>. Porque suas conversas pertencem a você.
 </p>
