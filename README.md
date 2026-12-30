@@ -16,6 +16,19 @@ Uma pessoa roda o servidor. Todo o resto da guilda entra com um código. Mensage
 
 ## Baixar e rodar no Windows
 
+### Opção 1: instalador .exe (recomendado)
+
+1. Baixe o **Covilcord-Setup.exe** na página de releases: https://github.com/renanmatheuslabrantes/Covilcord/releases/latest
+2. Execute o instalador. Ele não pede permissão de administrador e já traz o Node embutido, então não precisa instalar nada antes.
+3. Se o Windows SmartScreen mostrar um aviso, clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o instalador não tem assinatura digital.
+4. Abra pelo atalho **Covilcord** na Área de Trabalho ou no Menu Iniciar. O navegador abre sozinho em **https://localhost:3000**.
+5. O aviso de certificado na primeira abertura é esperado. Clique em **Avançado** e depois em **Prosseguir**.
+6. Cadastre-se com o usuário **`admin`**, que é quem ganha os poderes de administrador. Crie os canais da guilda e pronto.
+
+Os dados do servidor ficam em `%APPDATA%\Covilcord` e não são apagados ao desinstalar. Fechar a janela do servidor tira o Covil do ar até você abrir de novo.
+
+### Opção 2: ZIP do código
+
 1. Nesta página do GitHub, clique em **Code** e depois em **Download ZIP**.
 2. Extraia a pasta onde quiser, por exemplo na Área de Trabalho.
 3. Clique duas vezes em **`Start Haven.bat`**. Se o Node.js não estiver instalado, ele pergunta e instala sozinho: é só apertar **Y**, fechar a janela e clicar no Start de novo.
