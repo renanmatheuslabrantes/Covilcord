@@ -468,7 +468,8 @@ function initDatabase() {
   insertSetting.run('setup_wizard_complete', 'false');   // first-time admin setup wizard
   insertSetting.run('update_banner_admin_only', 'false'); // hide update banner from non-admins
   insertSetting.run('session_duration_days', '0');       // login token lifetime in days; 0 = never expire (default for new installs, #5391). Existing installs that were seeded with '7' keep that value until the admin changes it.
-  insertSetting.run('published_themes', '[]');             // JSON array of *.theme.css filenames shown in the theme picker
+  insertSetting.run('published_themes', '["covil.theme.css"]'); // O Covil guild theme ships published
+  insertSetting.run('default_theme', 'file:covil.theme.css'); // ...and as the server default for new users             // JSON array of *.theme.css filenames shown in the theme picker
   insertSetting.run('admin_password_reset_enabled', 'false'); // admin can reset user passwords (#5300), opt-in, defaults off
   insertSetting.run('guests_enabled', 'false');          // (#5381) allow Join-as-Guest on the login page
   insertSetting.run('guest_channels', '');               // (#5381) CSV of channel IDs guests are auto-joined to (empty = none)
