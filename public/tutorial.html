@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como hostear o Covil</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  @font-face { font-family: 'Crusades'; src: url('/fonts/Crusades.ttf') format('truetype'); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: #0d0f12 url('/img/login-background.jpg') center/cover fixed no-repeat;
+    color: #e8e0cc; font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6;
+  }
+  body::before { content: ''; position: fixed; inset: 0; background: rgba(8,9,12,.88); z-index: -1; }
+  main { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 8px; }
+  header img { width: 84px; height: 84px; border-radius: 50%; border: 2px solid #e59a24; }
+  h1 { font-family: 'Crusades', serif; color: #f1b347; font-weight: normal; font-size: 2rem; margin: 12px 0 4px; text-transform: lowercase; }
+  .sub { color: #b8ad92; margin: 0 0 24px; }
+  section {
+    background: rgba(18,20,26,.94); border: 1px solid #3a3220; border-left: 3px solid #e59a24;
+    border-radius: 10px; padding: 18px 22px; margin-bottom: 16px;
+  }
+  h2 { color: #f1b347; font-size: 1.15rem; margin: 0 0 10px; }
+  ol, ul { margin: 8px 0; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code, pre {
+    background: #08090c; border: 1px solid #3a3220; border-radius: 6px;
+    font-family: Consolas, monospace; font-size: .92em; color: #f1b347;
+  }
+  code { padding: 1px 6px; word-break: break-all; }
+  pre { padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  .aviso { background: rgba(229,154,36,.12); border: 1px solid rgba(229,154,36,.45); border-radius: 8px; padding: 10px 14px; }
+  a { color: #f1b347; }
+  .voltar { display: inline-block; margin-top: 8px; padding: 10px 22px; background: #8e1f1f; color: #fff;
+    border: 1px solid #e59a24; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  footer { text-align: center; }
+  @media (max-width: 560px) { body { padding: 16px 10px 40px; } section { padding: 14px 16px; } h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/img/covil-logo.png" alt="Logo de O Covil">
+    <h1>como hostear o covil</h1>
+    <p class="sub">Guia rápido para colocar o servidor da guilda no ar e chamar todo mundo.</p>
+  </header>
+
+  <section>
+    <h2>1. Entre como admin</h2>
+    <ol>
+      <li>Abra o servidor no navegador. No seu próprio PC o endereço é <code>https://localhost:3000</code>.</li>
+      <li>Se o navegador avisar sobre o certificado, clique em <strong>Avançado</strong> e depois em <strong>Prosseguir</strong>. É esperado, o certificado é gerado pelo próprio servidor.</li>
+      <li>Na primeira vez, cadastre o usuário <strong>admin</strong> com uma senha sua. Esse é o dono do servidor, com acesso a todas as configurações.</li>
+      <li>Depois disso, entre normalmente com esse usuário.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>2. Crie os canais</h2>
+    <ol>
+      <li>Na barra lateral, use o botão de adicionar canal para criar canais de texto, por exemplo <code>geral</code>, <code>avisos</code> e <code>builds</code>.</li>
+      <li>Crie também canais de voz para as calls da guilda, por exemplo <code>raid</code> e <code>farm</code>.</li>
+      <li>Você pode renomear, mover e apagar canais depois, nas configurações de cada canal.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>3. Gere um código de convite</h2>
+    <ol>
+      <li>Entre como <strong>admin</strong> e abra as configurações do servidor.</li>
+      <li>Na área de convites, gere um código novo. Você pode definir quantas pessoas podem usar e por quanto tempo ele vale.</li>
+      <li>Quem for entrar precisa desse código na tela de cadastro.</li>
+    </ol>
+    <p class="aviso">Não poste o código em lugar público. Mande só para quem você quer dentro do Covil.</p>
+  </section>
+
+  <section>
+    <h2>4. Deixe os amigos entrarem de fora (Cloudflare Tunnel)</h2>
+    <p>O endereço <code>localhost</code> só funciona dentro do seu PC. Para a guilda entrar de casa, crie um link público com o túnel gratuito da Cloudflare:</p>
+    <ol>
+      <li>Instale o programa do túnel. No Windows, abra o terminal e rode:</li>
+    </ol>
+    <pre>winget install Cloudflare.cloudflared</pre>
+    <ol start="2">
+      <li>Com o servidor do Covil rodando, abra outro terminal e rode:</li>
+    </ol>
+    <pre>cloudflared tunnel --url https://localhost:3000 --no-tls-verify --http-host-header localhost</pre>
+    <ol start="3">
+      <li>Ele mostra um link parecido com <code>https://alguma-coisa.trycloudflare.com</code>. Copie esse link.</li>
+      <li>Mande para os amigos o <strong>link junto com o código de convite</strong>. Eles abrem o link, se cadastram com o código e já estão dentro.</li>
+    </ol>
+    <p class="aviso">Enquanto o seu PC e os dois terminais estiverem ligados, o Covil fica no ar. Se desligar, o servidor sai do ar e, ao religar, o link do túnel muda. Aí é só gerar um link novo e mandar de novo. As contas, canais e mensagens ficam salvos.</p>
+  </section>
+
+  <section>
+    <h2>5. Online sempre, sem custo (Oracle Cloud Always Free)</h2>
+    <p>Se quiser o Covil no ar 24 horas, mesmo com o seu PC desligado, dá para hospedar de graça na Oracle Cloud:</p>
+    <ol>
+      <li>Crie a conta gratuita da Oracle Cloud. Ela pede cartão só para verificação, sem cobrar no plano gratuito.</li>
+      <li>Escolha a região <strong>São Paulo</strong> no cadastro. Essa escolha é permanente.</li>
+      <li>Crie uma máquina virtual gratuita do tipo ARM (Ampere A1). Se faltar capacidade, tente de novo em outro horário.</li>
+      <li>Libere a porta do servidor nas regras de rede da máquina e no firewall dela.</li>
+      <li>Instale o Node.js, baixe o Covilcord do GitHub e rode o servidor. Use um gerenciador como o PM2 para ele voltar sozinho se a máquina reiniciar.</li>
+      <li>Com um domínio ou subdomínio apontando para a máquina, o link da guilda fica fixo, sem mudar nunca.</li>
+    </ol>
+    <p>Detalhes completos estão no README do projeto no GitHub.</p>
+  </section>
+
+  <section>
+    <h2>6. Voz e microfone</h2>
+    <ul>
+      <li>Na primeira vez que entrar num canal de voz, o navegador pede permissão para o microfone. Aceite para poder falar.</li>
+      <li>Se ninguém te ouvir, confira nas configurações de voz se o microfone certo está selecionado e se você não está mutado.</li>
+      <li>A voz funciona melhor com o link público em HTTPS, que é o caso do túnel e da Oracle com domínio.</li>
+      <li>Em redes muito fechadas, a voz pode precisar de um servidor TURN. Se a voz falhar para alguém de fora, esse é o próximo passo a configurar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. Backup dos dados</h2>
+    <ul>
+      <li>No Windows, os dados do servidor ficam em <code>%APPDATA%\Covilcord</code>: contas, canais, mensagens e arquivos enviados.</li>
+      <li>Para fazer backup, feche o servidor e copie essa pasta inteira para um lugar seguro.</li>
+      <li>Para restaurar, coloque a pasta de volta no mesmo lugar e abra o servidor de novo.</li>
+      <li>Faça isso de vez em quando, principalmente antes de atualizar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Problemas comuns</h2>
+    <ul>
+      <li><strong>Amigo não consegue abrir o link:</strong> confira se o servidor e o terminal do túnel estão abertos no seu PC, e se o link enviado é o mais recente.</li>
+      <li><strong>Aviso de certificado:</strong> no endereço local é normal. Clique em Avançado e Prosseguir.</li>
+      <li><strong>Porta 3000 ocupada:</strong> provavelmente o servidor já está rodando em outra janela. Feche a antiga ou use a que já está aberta.</li>
+      <li><strong>Windows bloqueou o instalador:</strong> clique em Mais informações e depois em Executar assim mesmo. Acontece porque o instalador não tem assinatura digital.</li>
+      <li><strong>Esqueci a senha do admin:</strong> na tela de login existe a opção de recuperação de admin. Guarde a senha em lugar seguro.</li>
+      <li><strong>Voz sem som:</strong> permissão do microfone negada no navegador é a causa mais comum. Libere nas configurações do site.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a class="voltar" href="/">Voltar para o Covil</a>
+  </footer>
+</main>
+</body>
+</html>
