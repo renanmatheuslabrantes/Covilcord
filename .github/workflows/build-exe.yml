@@ -1,0 +1,79 @@
+name: Build Covilcord Setup (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-exe.yml"
+      - "covilcord-setup.iss"
+      - "Iniciar Covilcord.bat"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-exe
+  cancel-in-progress: false
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install production dependencies
+        run: npm ci --omit=dev
+
+      - name: Download embedded Node runtime
+        shell: pwsh
+        run: |
+          $version = node -p "process.version"
+          New-Item -ItemType Directory -Force runtime | Out-Null
+          $url = "https://nodejs.org/dist/$version/win-x64/node.exe"
+          Write-Host "Baixando Node $version de $url"
+          Invoke-WebRequest -Uri $url -OutFile "runtime\node.exe"
+          .\runtime\node.exe --version
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "$env:ProgramFiles\Inno Setup 6\ISCC.exe" }
+          & $iscc /DAppVersion=1.0.0 covilcord-setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC falhou com codigo $LASTEXITCODE" }
+          Get-Item dist\Covilcord-Setup.exe | Format-List Name, Length
+
+      - name: Publish release v1.0.0
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $notes = @"
+          Instalador do Covilcord para Windows, com Node embutido: nao precisa instalar nada antes.
+
+          1. Baixe o Covilcord-Setup.exe e execute.
+          2. Se o Windows SmartScreen avisar, clique em Mais informacoes e depois em Executar assim mesmo. O aviso aparece porque o instalador nao tem assinatura digital.
+          3. Abra pelo atalho Covilcord. O navegador abre em https://localhost:3000.
+          4. Cadastre-se com o usuario admin para ganhar os poderes de administrador.
+
+          Os dados do servidor ficam em %APPDATA%\Covilcord e nao sao apagados ao desinstalar.
+          "@
+          gh release view v1.0.0 *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload v1.0.0 dist\Covilcord-Setup.exe --clobber
+          } else {
+            gh release create v1.0.0 dist\Covilcord-Setup.exe --title "Covilcord v1.0.0" --notes $notes
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Publicacao da release falhou com codigo $LASTEXITCODE" }
